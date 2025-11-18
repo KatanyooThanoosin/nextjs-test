@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 export default async function Blog() {
-  const data = await fetch('http://localhost:3000/api/blog');
+  const data = await fetch('/api/blog');
   const posts = await data.json();
   
   return (
@@ -16,3 +16,4 @@ export default async function Blog() {
     </>
   );
 }
+
