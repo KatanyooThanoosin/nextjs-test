@@ -1,7 +1,12 @@
 import Image from "next/image";
+import { headers } from "next/headers";
 
 export default async function Blog() {
-  const data = await fetch('/api/blog');
+  
+  const headersList = headers();
+  const host = headersList.get('host');
+  
+  const data = await fetch(`https://${host}/api/blog`);
   const posts = await data.json();
   
   return (
